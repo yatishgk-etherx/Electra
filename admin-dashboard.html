@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electra - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2 class="logo">Electra</h2>
+            <p class="sidebar-title">ADMIN WORKSPACE</p>
+
+            <nav>
+
+                <button onclick="showSection('overview')">
+                    Dashboard
+                </button>
+
+                <button onclick="showSection('candidates')">
+                    Candidates
+                </button>
+
+                <button onclick="showSection('students')">
+                    Students
+                </button>
+
+                <button onclick="showSection('election')">
+                    Election
+                </button>
+
+                <button onclick="showSection('results')">
+                    Results
+                </button>
+
+                <button class="logout-btn" onclick="logout()">
+                    Logout
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+
+        <main class="dashboard-content" id="adminDashboard">
+
+            <!-- Overview Section -->
+
+            <section id="overview" class="dashboard-section">
+
+                <h1>Election Overview</h1>
+                <p class="subtitle">Welcome back, Administrator</p>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Candidates</p>
+                        <h2 id="totalCandidates">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Votes Cast</p>
+                        <h2 id="totalVotes">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending Voters</p>
+                        <h2 id="pendingVoters">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- Election Status -->
+
+                <div class="panel">
+
+                    <h2>Election Status</h2>
+
+                    <p>Campus Election 2026</p>
+
+                    <p id="electionStatus">Not Started</p>
+
+                    <div class="progress-track">
+                        <div id="turnoutBar"></div>
+                    </div>
+
+                    <p id="turnoutText">Voter Turnout: 0%</p>
+
+                </div>
+
+                <!-- Quick Actions -->
+
+                <div class="panel">
+
+                    <h2>Quick Actions</h2>
+
+                    <div class="quick-actions">
+
+                        <button onclick="showSection('candidates')">
+                            Add Candidate
+                        </button>
+
+                        <button onclick="showSection('students')">
+                            Add Student
+                        </button>
+
+                        <button onclick="showSection('election')">
+                            Manage Election
+                        </button>
+
+                        <button onclick="showSection('results')">
+                            View Results
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Candidate Management -->
+
+
+            <section id="candidates" class="dashboard-section hidden">
+
+                <h1>Candidate Management</h1>
+                <p class="subtitle">Enroll and manage election candidates.</p>
+
+                <div class="panel">
+
+                    <h2>Add New Candidate</h2>
+
+                    <form id="candidateForm">
+
+                        <div class="form-group">
+                            <label>Candidate Name</label>
+                            <input type="text" id="candidateName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Candidate USN</label>
+                            <input type="text" id="candidateUSN" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" id="candidateDepartment" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Election Manifesto</label>
+                            <textarea id="candidateManifesto" placeholder="What will you do after winning?"
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn admin-btn">
+                            Enroll Candidate
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Enrolled Candidates</h2>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>USN</th>
+                                    <th>Department</th>
+                                    <th>Manifesto</th>
+                                    <th>Code</th>
+                                    <th>Votes</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="candidateList"></tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <h1>Candidate Management</h1>
+
+            <p class="subtitle">
+                Enroll and manage election candidates.
+            </p>
+
+            </section>
+
+            <!-- Student Management -->
+
+
+            <section id="students" class="dashboard-section hidden">
+
+                <h1>Student Management</h1>
+                <p class="subtitle">Manage eligible student accounts.</p>
+
+                <div class="panel">
+
+                    <h2>Add New Student</h2>
+
+                    <form id="addStudentForm">
+
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text" id="newStudentName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Student USN</label>
+                            <input type="text" id="newStudentUSN" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Assign Password</label>
+                            <input type="password" id="newStudentPassword" minlength="6" required>
+                        </div>
+
+                        <button type="submit" class="btn admin-btn">
+                            Add Student
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Eligible Students</h2>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>USN</th>
+                                    <th>Voting Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentList"></tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <h1>Student Management</h1>
+
+            <p class="subtitle">
+                Manage eligible student accounts.
+            </p>
+
+            </section>
+
+            <!-- Election Management -->
+
+
+            <section id="election" class="dashboard-section hidden">
+
+                <h1>Election Management</h1>
+                <p class="subtitle">Control and manage the campus election.</p>
+
+                <div class="panel">
+
+                    <h2>Current Election Status</h2>
+
+                    <h3 id="manageElectionStatus">Not Started</h3>
+
+                    <div class="election-actions">
+
+                        <button class="control-btn start-btn" onclick="startElection()">
+                            Start Election
+                        </button>
+
+                        <button class="control-btn close-btn" onclick="closeElection()">
+                            Close Election
+                        </button>
+
+                        <button class="control-btn publish-btn" onclick="publishResults()">
+                            Publish Results
+                        </button>
+
+                        <button class="control-btn reset-btn" onclick="resetElection()">
+                            Reset Election
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Election Guidelines</h2>
+
+                    <p>1. Enroll all candidates and students before starting.</p>
+                    <p>2. Each student can vote only once.</p>
+                    <p>3. Close the election after voting is completed.</p>
+                    <p>4. Publish results for students to view.</p>
+
+                </div>
+
+            </section>
+
+            <!-- Results -->
+
+
+            <section id="results" class="dashboard-section hidden">
+
+                <h1>Election Results</h1>
+                <p class="subtitle">View candidate performance and election results.</p>
+
+                <div class="panel">
+
+                    <h2>Election Outcome</h2>
+
+                    <div id="winnerBox" class="winner-box">
+                        Election results are pending.
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Candidate-wise Results</h2>
+
+                    <div id="resultList"></div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

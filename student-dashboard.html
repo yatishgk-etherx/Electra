@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electra - Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">Electra</h2>
+        <button class="student-logout" onclick="logout()">
+            Logout
+        </button>
+    </header>
+
+    <main class="student-container" id="studentDashboard">
+
+        <!-- Student Profile -->
+
+        <div class="welcome-panel">
+
+            <h1 id="welcomeName">Welcome, Student</h1>
+
+            <p id="displayUSN"></p>
+
+            <p id="votingStatus">Voting Status: Not Voted</p>
+
+            <p id="studentElectionStatus"></p>
+
+        </div>
+
+        <!-- Candidate Profiles -->
+
+        <h2 class="section-heading">Meet the Candidates</h2>
+
+        <div id="studentCandidateList"
+            class="candidate-grid">
+        </div>
+
+        <!-- Voting Form -->
+
+        <div class="panel" id="votingPanel">
+
+            <h2>Cast Your Vote</h2>
+
+            <p>Enter the election code of your preferred candidate.</p>
+
+            <form id="voteForm">
+
+                <div class="form-group">
+
+                    <label for="voteCode">Candidate Code</label>
+
+                    <input type="text" id="voteCode"
+                        placeholder="Example: EL101" required>
+
+                </div>
+
+                <button type="submit" class="btn student-btn">
+                    Submit Vote
+                </button>
+
+            </form>
+
+            <p>You can vote only once in this election.</p>
+
+        </div>
+
+        <!-- Voting Confirmation -->
+
+        <div class="success-panel hidden" id="voteSuccess">
+
+            <h2>✓ Vote Submitted Successfully</h2>
+
+            <p>Your vote has been recorded.</p>
+
+            <p>Thank you for participating in the election.</p>
+
+        </div>
+
+        <!-- Results -->
+
+        <div class="panel">
+
+            <h2>Election Results</h2>
+
+            <p id="studentResults">
+                Results will be available after publication.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>One Student. One Vote. One Voice.</p>
+        <p>&copy; 2026 Electra</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+placeholder="Example: MSEC101"

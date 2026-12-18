@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electra - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">Electra</h2>
+        <a href="index.html" class="back-link">Back to Home</a>
+    </header>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="portal-icon">🛡️</div>
+
+            <h1>Admin Login</h1>
+            <p>Sign in to manage the election.</p>
+
+            <form id="adminForm">
+
+                <div class="form-group">
+                    <label for="adminId">Admin ID</label>
+                    <input type="text" id="adminId"
+                        placeholder="Enter Admin ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword"
+                        placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn admin-btn">
+                    Login
+                </button>
+
+                <p id="adminMessage" class="message"></p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Electra</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

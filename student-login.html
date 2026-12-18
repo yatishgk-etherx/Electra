@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electra - Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">Electra</h2>
+        <a href="index.html" class="back-link">Back to Home</a>
+    </header>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="portal-icon">🎓</div>
+
+            <h1>Student Login</h1>
+            <p>Sign in to participate in the election.</p>
+
+            <form id="studentForm">
+
+                <div class="form-group">
+                    <label for="usn">Student USN</label>
+                    <input type="text" id="usn"
+                        placeholder="Enter your USN" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword"
+                        placeholder="Enter assigned password" required>
+                </div>
+
+                <button type="submit" class="btn student-btn">
+                    Login
+                </button>
+
+                <p id="studentMessage" class="message"></p>
+
+            </form>
+
+            <p class="login-note">
+                Contact the election administrator for your login credentials.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Electra</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
